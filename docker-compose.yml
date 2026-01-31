@@ -1,0 +1,14 @@
+version: "3.8"
+
+services:
+  ai-service:
+    build: ./ai-service-python
+    ports:
+      - "8000:8000"
+
+  backend:
+    build: ./backend-java
+    ports:
+      - "8080:8080"
+    depends_on:
+      - ai-service
